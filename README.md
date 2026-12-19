@@ -18,9 +18,12 @@ conda activate argo
 ```
 
 ### Database setup
-Download the database from [Zenodo](https://doi.org/10.5281/zenodo.12576527):
+Download the latest database from [Zenodo](https://doi.org/10.5281/zenodo.12576527):
 ```bash
-wget -qN --show-progress https://zenodo.org/records/20451539/files/database.tar.gz
+curl -sL 'https://zenodo.org/api/records/12576527/versions/latest' \
+  | tee >(grep -oE '"version" *: *"[^"]+"' | cut -d'"' -f4 | xargs -I{} echo 'Downloading database ver. {} ...' >&2) \
+  | grep -oE 'records/[0-9]+/files/database\.tar\.gz' | xargs -I{} wget -qN --show-progress 'https://zenodo.org/{}'
+
 tar -xvf database.tar.gz
 ```
 
